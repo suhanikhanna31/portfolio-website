@@ -11,6 +11,13 @@ h1,h2,h3{font-family:Fraunces,serif;line-height:1.1;margin:0}
 .wrap{max-width:1120px;margin:auto;padding:0 28px}
 .film{height:22px;background:radial-gradient(circle 5px,var(--bg) 5px,transparent 5.5px) 0 50%/34px 100%,var(--deep);background-repeat:repeat-x}
 
+/* project category buttons */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.tab{font:700 .74rem 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.04em;padding:12px 20px;min-height:44px;border-radius:100px;border:1px solid var(--line);background:var(--bg2);color:var(--soft);cursor:pointer}
+.tab:hover{border-color:var(--maroon);color:var(--maroon)}
+.tab.on{background:var(--maroon);border-color:var(--maroon);color:var(--bg)}
+.tabpanel[hidden]{display:none}
+
 /* floating section dock */
 .dock{position:fixed;top:calc(34px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:4px;padding:6px;background:var(--bg2);border:1px solid var(--line);border-radius:100px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
 .dock a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--soft);text-decoration:none}
