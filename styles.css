@@ -12,10 +12,10 @@ h1,h2,h3{font-family:Fraunces,serif;line-height:1.1;margin:0}
 .film{height:22px;background:radial-gradient(circle 5px,var(--bg) 5px,transparent 5.5px) 0 50%/34px 100%,var(--deep);background-repeat:repeat-x}
 
 /* project category buttons */
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
-.tab{font:700 .74rem 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.04em;padding:12px 20px;min-height:44px;border-radius:100px;border:1px solid var(--line);background:var(--bg2);color:var(--soft);cursor:pointer}
-.tab:hover{border-color:var(--maroon);color:var(--maroon)}
-.tab.on{background:var(--maroon);border-color:var(--maroon);color:var(--bg)}
+.cats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.cat{font:700 .74rem 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.04em;padding:12px 20px;min-height:44px;border-radius:100px;border:1px solid var(--line);background:var(--bg2);color:var(--soft);cursor:pointer}
+.cat:hover{border-color:var(--maroon);color:var(--maroon)}
+.cat.on{background:var(--maroon);border-color:var(--maroon);color:var(--bg)}
 .tabpanel[hidden]{display:none}
 
 /* floating section dock */
@@ -155,7 +155,7 @@ pre{margin:0;padding:16px 18px;overflow:auto;max-height:440px}pre code{font:500 
 .game .screen:not(.on-screen){display:none}
 .lvlhead{display:flex;justify-content:space-between;gap:12px;margin:0 0 12px;font:700 .68rem 'Space Mono',monospace;color:var(--maroon);text-transform:uppercase;letter-spacing:.04em}
 .lvlhead .keys{color:var(--soft)}
-.lvls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 18px}
+.lvls{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0 0 18px}
 .lvls a{position:relative;display:flex;flex-direction:column;gap:2px;padding:16px 16px 14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;text-decoration:none;box-shadow:4px 4px 0 var(--deep);transition:transform .12s,box-shadow .12s}
 .lvls a:hover,.lvls a:focus-visible{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--deep)}
 .lvls i{font:700 .62rem 'Space Mono',monospace;font-style:normal;color:var(--soft)}
@@ -163,9 +163,10 @@ pre{margin:0;padding:16px 18px;overflow:auto;max-height:440px}pre code{font:500 
 .lvls span{font-size:.78rem;color:var(--soft);line-height:1.35}
 .lvls a.seen:after{content:"\2713";position:absolute;right:12px;top:10px;color:var(--maroon);font-weight:700}
 .xp{display:flex;align-items:center;gap:12px;margin:0 0 26px;font:700 .64rem 'Space Mono',monospace;color:var(--soft)}
-.xp .bar{flex:1;height:10px;border:1px solid var(--line);border-radius:100px;background:var(--bg2);overflow:hidden}
-.xp .bar div{height:100%;width:17%;background:var(--maroon);transition:width .3s}
+.xp .xpbar{flex:1;height:10px;border:1px solid var(--line);border-radius:100px;background:var(--bg2);overflow:hidden}
+.xp .xpbar>div{height:100%;width:17%;background:var(--maroon);transition:width .3s}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:1px dashed var(--line)}
 .pager button{font:700 .72rem 'Space Mono',monospace;text-transform:uppercase;padding:12px 18px;min-height:44px;border-radius:100px;border:1px solid var(--line);background:var(--bg2);color:var(--soft);cursor:pointer}
 .pager button:hover{border-color:var(--maroon);color:var(--maroon)}
-@media(prefers-reduced-motion:reduce){.lvls a,.xp .bar div{transition:none}}
+@media(prefers-reduced-motion:reduce){.lvls a,.xp .xpbar>div{transition:none}}
+@media(max-width:900px){.lvls{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
