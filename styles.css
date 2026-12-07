@@ -150,3 +150,22 @@ pre{margin:0;padding:16px 18px;overflow:auto;max-height:440px}pre code{font:500 
 }
 @media(max-width:380px){.pcardbox{grid-template-columns:1fr;text-align:center}.photo{grid-row:auto;max-width:200px;margin:auto}.soc{justify-content:center}.badge{margin:12px auto 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* game-style navigation: one screen at a time when JS is on */
+.game .screen:not(.on-screen){display:none}
+.lvlhead{display:flex;justify-content:space-between;gap:12px;margin:0 0 12px;font:700 .68rem 'Space Mono',monospace;color:var(--maroon);text-transform:uppercase;letter-spacing:.04em}
+.lvlhead .keys{color:var(--soft)}
+.lvls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 18px}
+.lvls a{position:relative;display:flex;flex-direction:column;gap:2px;padding:16px 16px 14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;text-decoration:none;box-shadow:4px 4px 0 var(--deep);transition:transform .12s,box-shadow .12s}
+.lvls a:hover,.lvls a:focus-visible{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--deep)}
+.lvls i{font:700 .62rem 'Space Mono',monospace;font-style:normal;color:var(--soft)}
+.lvls b{font:700 1.15rem Fraunces,serif}
+.lvls span{font-size:.78rem;color:var(--soft);line-height:1.35}
+.lvls a.seen:after{content:"\2713";position:absolute;right:12px;top:10px;color:var(--maroon);font-weight:700}
+.xp{display:flex;align-items:center;gap:12px;margin:0 0 26px;font:700 .64rem 'Space Mono',monospace;color:var(--soft)}
+.xp .bar{flex:1;height:10px;border:1px solid var(--line);border-radius:100px;background:var(--bg2);overflow:hidden}
+.xp .bar div{height:100%;width:17%;background:var(--maroon);transition:width .3s}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:1px dashed var(--line)}
+.pager button{font:700 .72rem 'Space Mono',monospace;text-transform:uppercase;padding:12px 18px;min-height:44px;border-radius:100px;border:1px solid var(--line);background:var(--bg2);color:var(--soft);cursor:pointer}
+.pager button:hover{border-color:var(--maroon);color:var(--maroon)}
+@media(prefers-reduced-motion:reduce){.lvls a,.xp .bar div{transition:none}}
