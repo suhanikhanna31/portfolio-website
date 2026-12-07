@@ -45,7 +45,7 @@
 
 // Project category buttons. Both panels are visible without JS; this hides the inactive one.
 (function () {
-  var tabs = [].slice.call(document.querySelectorAll('.tabs .tab'));
+  var tabs = [].slice.call(document.querySelectorAll('.cats .cat'));
   if (!tabs.length) return;
   function show(tab, focus) {
     tabs.forEach(function (t) {
@@ -113,7 +113,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target, tag = t && t.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t.closest && t.closest('.tabs'))) return;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t.closest && t.closest('.cats'))) return;
     var i = order.indexOf(cur);
     if (e.key >= '1' && e.key <= '6') { go(order[+e.key - 1]); }
     else if (e.key === 'ArrowRight' && i < order.length - 1) { go(order[i + 1]); }
