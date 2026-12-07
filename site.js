@@ -67,3 +67,57 @@
   });
   show(tabs[0]);
 })();
+
+// Game-style navigation: one "level" (section) on screen at a time.
+(function () {
+  var order = ['home', 'projects', 'experience', 'stack', 'research', 'contact'];
+  var names = { home: 'Home', projects: 'Projects', experience: 'Experience', stack: 'Stack', research: 'Research', contact: 'Contact' };
+  var screens = {};
+  order.forEach(function (id) { screens[id] = document.getElementById(id); });
+  if (!screens.home || !screens.projects) return;
+  document.documentElement.classList.add('game');
+  var seen = { home: true }, cur = 'home';
+  var xpl = document.getElementById('xpl'), xpf = document.getElementById('xpf');
+
+  function show(id, jump) {
+    if (!screens[id]) id = 'home';
+    cur = id; seen[id] = true;
+    order.forEach(function (k) { if (screens[k]) screens[k].classList.toggle('on-screen', k === id); });
+    [].forEach.call(document.querySelectorAll('.dock a[data-sec]'), function (a) {
+      var on = a.dataset.sec === id;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    [].forEach.call(document.querySelectorAll('.lvls a'), function (a) { a.classList.toggle('seen', !!seen[a.dataset.go]); });
+    var n = Object.keys(seen).length;
+    if (xpl) xpl.textContent = 'EXPLORED ' + n + '/' + order.length;
+    if (xpf) xpf.style.width = Math.round(n / order.length * 100) + '%';
+    if (jump !== false) window.scrollTo(0, 0);
+  }
+  function go(id) {
+    if (location.hash.slice(1) !== id) location.hash = id; else show(id);
+  }
+
+  order.forEach(function (id, i) {
+    var el = screens[id];
+    if (!el) return;
+    var p = document.createElement('div'); p.className = 'pager';
+    var prev = document.createElement('button'), next = document.createElement('button');
+    prev.type = next.type = 'button';
+    if (i > 0) { prev.textContent = '◀ ' + names[order[i - 1]]; prev.onclick = function () { go(order[i - 1]); }; } else { prev.style.visibility = 'hidden'; }
+    if (i < order.length - 1) { next.textContent = names[order[i + 1]] + ' ▶'; next.onclick = function () { go(order[i + 1]); }; } else { next.textContent = 'Back to start'; next.onclick = function () { go('home'); }; }
+    p.appendChild(prev); p.appendChild(next); el.appendChild(p);
+  });
+
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target, tag = t && t.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t.closest && t.closest('.tabs'))) return;
+    var i = order.indexOf(cur);
+    if (e.key >= '1' && e.key <= '6') { go(order[+e.key - 1]); }
+    else if (e.key === 'ArrowRight' && i < order.length - 1) { go(order[i + 1]); }
+    else if (e.key === 'ArrowLeft' && i > 0) { go(order[i - 1]); }
+  });
+  show(location.hash.slice(1), false);
+})();
