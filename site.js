@@ -42,3 +42,28 @@
     note.textContent = 'Opening your email app. If nothing opens, write to suhanikhanna31@gmail.com.';
   });
 })();
+
+// Project category buttons. Both panels are visible without JS; this hides the inactive one.
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.tabs .tab'));
+  if (!tabs.length) return;
+  function show(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t); });
+    t.addEventListener('keydown', function (e) {
+      var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (n) { e.preventDefault(); show(tabs[(i + n + tabs.length) % tabs.length], true); }
+    });
+  });
+  show(tabs[0]);
+})();
